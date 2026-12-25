@@ -15,7 +15,7 @@ jobs:
       run:
         working-directory: packages/quizzy_core
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -29,13 +29,15 @@ jobs:
     name: Appli
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
       - run: dart run tool/preparer.dart
-      - run: flutter analyze
+      # Les avis (dont la migration à venir vers material_ui) restent visibles
+      # sans bloquer ; erreurs et avertissements bloquent.
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter build web --release --no-web-resources-cdn
 
@@ -43,8 +45,8 @@ jobs:
     name: Android
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
