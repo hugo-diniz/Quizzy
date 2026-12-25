@@ -1,0 +1,34 @@
+name: quizzy
+description: Jeux de culture générale à plusieurs, en Wi-Fi ou en ligne.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  quizzy_core:
+    path: packages/quizzy_core
+  shared_preferences: ^2.3.2
+  wakelock_plus: ^1.2.8
+  web_socket_channel: ^3.0.1
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Bricolage
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque-400.ttf
+          weight: 400
+        - asset: assets/fonts/BricolageGrotesque-600.ttf
+          weight: 600
+        - asset: assets/fonts/BricolageGrotesque-800.ttf
+          weight: 800
