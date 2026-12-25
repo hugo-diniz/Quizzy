@@ -41,10 +41,15 @@ class ResultsScreen extends StatelessWidget {
                     Pawn(r.player, size: 38),
                     const SizedBox(width: 12),
                     Expanded(
-                        child: Text(r.player.name,
-                            overflow: TextOverflow.ellipsis, style: Q.h2)),
-                    const SizedBox(width: 8),
-                    Text(r.detail, style: Q.strong),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(r.player.name,
+                              overflow: TextOverflow.ellipsis, style: Q.h2),
+                          Text(r.detail, style: Q.strong),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),

@@ -279,12 +279,23 @@ class _Option extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Expanded(
-                    child: Text(text, style: Q.strong.copyWith(color: Q.ink))),
-                for (final v in voters)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 3),
-                    child: Pawn(v, size: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(text, style: Q.strong.copyWith(color: Q.ink)),
+                      if (voters.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 3,
+                          runSpacing: 3,
+                          children: [
+                            for (final v in voters) Pawn(v, size: 24),
+                          ],
+                        ),
+                      ],
+                    ],
                   ),
+                ),
               ],
             ),
           ),

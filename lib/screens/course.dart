@@ -352,21 +352,33 @@ class _Tokens extends StatelessWidget {
                     Pawn(p, size: 30, faded: !p.connected),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(p.name,
-                          overflow: TextOverflow.ellipsis,
-                          style: Q.strong.copyWith(color: Colors.white)),
-                    ),
-                    for (final t in game.themes)
-                      if (owned.contains(t.index))
-                        Padding(
-                          padding: const EdgeInsets.only(left: 3),
-                          child: CircleAvatar(
-                            radius: 11,
-                            backgroundColor: t.color,
-                            child: Icon(t.icon,
-                                size: 13, color: Q.ink, semanticLabel: t.label),
+                      child: Wrap(
+                        spacing: 10,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(p.name,
+                              overflow: TextOverflow.ellipsis,
+                              style: Q.strong.copyWith(color: Colors.white)),
+                          Wrap(
+                            spacing: 3,
+                            runSpacing: 3,
+                            children: [
+                              for (final t in game.themes)
+                                if (owned.contains(t.index))
+                                  CircleAvatar(
+                                    radius: 11,
+                                    backgroundColor: t.color,
+                                    child: Icon(t.icon,
+                                        size: 13,
+                                        color: Q.ink,
+                                        semanticLabel: t.label),
+                                  ),
+                            ],
                           ),
-                        ),
+                        ],
+                      ),
+                    ),
                     const SizedBox(width: 10),
                     Text('${owned.length}/${game.goal}',
                         style: Q.strong.copyWith(color: Q.mint)),

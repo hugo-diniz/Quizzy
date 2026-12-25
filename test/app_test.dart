@@ -150,6 +150,17 @@ void main() {
     }
   }
 
+  testWidgets('l\'accueil tient sur un petit téléphone', (tester) async {
+    tester.view
+      ..physicalSize = const Size(320, 568)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final session = await newSession();
+    session.savedSeat = SavedSeat('ws://x/ws', 'ABCDEFG', 'jeton');
+    await tester.pumpWidget(QuizzyApp(session));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('l\'accueil réclame un pseudo', (tester) async {
     await tester.pumpWidget(QuizzyApp(await newSession()));
     await tester.enterText(find.byType(TextField).last, 'abcd');

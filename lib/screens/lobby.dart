@@ -36,9 +36,12 @@ class LobbyScreen extends StatelessWidget {
                       children: [
                         Pawn(p, size: 32, faded: !p.connected),
                         const SizedBox(width: 8),
-                        Text(
-                          p.id == room.you ? '${p.name} (toi)' : p.name,
-                          style: Q.strong,
+                        Flexible(
+                          child: Text(
+                            p.id == room.you ? '${p.name} (toi)' : p.name,
+                            overflow: TextOverflow.ellipsis,
+                            style: Q.strong,
+                          ),
                         ),
                         if (p.id == room.host) ...[
                           const SizedBox(width: 6),
