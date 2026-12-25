@@ -56,3 +56,9 @@ jobs:
           cache: true
       - run: dart run tool/preparer.dart
       - run: flutter build apk --release
+      - run: mv build/app/outputs/flutter-apk/app-release.apk quizzy.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quizzy-apk
+          path: quizzy.apk
+          if-no-files-found: error
