@@ -61,6 +61,11 @@ Question('Énoncé ?', 'Bonne réponse', ['Faux', 'Faux', 'Faux'], 'Anecdote fac
 
 Les événements du Juste Ordre sont dans `events.dart`, au même endroit.
 
+## Publier une version Android
+
+Dans GitHub : **Actions → Release → Run workflow**, puis entre un numéro de
+version. L'APK apparaît dans les releases quelques minutes plus tard.
+
 ## Tester
 
 ```sh

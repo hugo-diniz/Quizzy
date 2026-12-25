@@ -1,7 +1,14 @@
 name: Release
 
-# Publie l'APK Android quand un tag de version est poussé (ex. v1.0.0).
+# Publie l'APK Android. Deux façons de lancer : le bouton « Run workflow » de
+# l'onglet Actions, ou un tag de version poussé (ex. v1.0.0).
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version à publier
+        required: true
+        default: v1.0.0
   push:
     tags: ['v*']
 
@@ -11,9 +18,13 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version || github.ref_name }}
     permissions:
       contents: write # créer la release, rien d'autre
     steps:
+      - name: Vérifier le numéro de version
+        run: '[[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
@@ -28,10 +39,10 @@ jobs:
       - run: dart run tool/preparer.dart
       - run: flutter test
       - run: flutter build apk --release
-      - run: mv build/app/outputs/flutter-apk/app-release.apk "quizzy-$GITHUB_REF_NAME.apk"
+      - run: mv build/app/outputs/flutter-apk/app-release.apk "quizzy-$VERSION.apk"
       - env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" "quizzy-$GITHUB_REF_NAME.apk"
-          --repo "$GITHUB_REPOSITORY" --verify-tag
-          --title "Quizzy $GITHUB_REF_NAME" --notes-file docs/notes-de-version.md
+          gh release create "$VERSION" "quizzy-$VERSION.apk"
+          --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
+          --title "Quizzy $VERSION" --notes-file docs/notes-de-version.md
